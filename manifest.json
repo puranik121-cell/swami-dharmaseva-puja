@@ -1,13 +1,15 @@
+
 {
-  "id": "/swami-dharmseva-puja/",
+  "id": "/swami-dharmaseva-puja/",
   "name": "स्वामी धर्मसेवा पूजा",
   "short_name": "धर्मसेवा पूजा",
   "description": "सर्व प्रकारच्या धार्मिक पूजा विधी व ऑनलाइन बुकिंग सेवा.",
-  "start_url": "/swami-dharmseva-puja/",
-  "scope": "/swami-dharmseva-puja/",
+  "start_url": "/swami-dharmaseva-puja/",
+  "scope": "/swami-dharmaseva-puja/",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "mr",
   "background_color": "#FFFAF0",
   "theme_color": "#123C2E"
 }
+
