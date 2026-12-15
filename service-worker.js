@@ -1,4 +1,4 @@
-const CACHE_NAME = "swami-dharmseva-v1";
+const CACHE_NAME='swami-dharmaseva-v2-panchang-ui';
 
 self.addEventListener("install", event => {
   self.skipWaiting();
