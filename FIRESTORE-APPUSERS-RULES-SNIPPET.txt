@@ -1,0 +1,37 @@
+स्वामी धर्मसेवा पूजा – appUsers Firestore Rules (फक्त जोडण्यासाठी नमुना)
+
+महत्त्वाचे:
+- Firebase Console → Firestore Database → Rules येथे विद्यमान नियम आधी कॉपी/बॅकअप करा.
+- खालील match block विद्यमान rules च्या service cloud.firestore / databases / documents ब्लॉकच्या आत जोडा.
+- संपूर्ण Rules फाईल याने replace करू नका. bookings/gurus साठीचे विद्यमान नियम जसेच्या तसे ठेवा.
+- लागू करण्यापूर्वी Firebase Rules चे ज्ञान असलेल्या व्यक्तीकडून तपासून घ्या.
+
+function isSwamiAdmin() {
+  return request.auth != null && request.auth.uid in [
+    'SF0jGaa9qjcl3y0cUBhpFzu79b52',
+    'eePMp6XlyjgdpUtEcVChuqfK4yF3'
+  ];
+}
+
+match /appUsers/{userId} {
+  allow create: if request.auth != null
+    && request.auth.uid == userId
+    && request.resource.data.uid == userId
+    && request.resource.data.consent == true
+    && request.resource.data.keys().hasOnly([
+      'uid','name','phone','email','consent','consentAt',
+      'registeredAt','lastSeenAt','installed','source','installedAt'
+    ]);
+
+  allow read: if (request.auth != null && request.auth.uid == userId)
+    || isSwamiAdmin();
+
+  allow update: if isSwamiAdmin()
+    || (request.auth != null && request.auth.uid == userId
+      && request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(['lastSeenAt','installed','installedAt']));
+
+  allow delete: if isSwamiAdmin();
+}
+
+या नियमांनुसार वापरकर्ता स्वतःचा प्रोफाइल तयार/वाचू शकतो आणि शेवटचा वापर/Install स्थिती अपडेट करू शकतो. फक्त अधिकृत Admin सर्वांची यादी वाचू शकतो.
