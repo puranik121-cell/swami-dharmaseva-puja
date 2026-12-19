@@ -1,4 +1,4 @@
-const CACHE_NAME='swami-dharmaseva-v16-nakshatra-ghata-match';
+const CACHE_NAME='swami-dharmaseva-v17-buttons-fixed';
 
 self.addEventListener("install", event => {
   self.skipWaiting();
